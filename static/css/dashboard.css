@@ -25,7 +25,7 @@
 }                                           /* End of list rule */
 
 .dashboard .list-group-item:hover {         /* Row under the mouse */
-  background-color: #2768a8;                /* Very light grey highlight */
+  background-color: #f8fafc;                /* Very light grey highlight */
 }                                           /* End of row hover */
 
 .dashboard .badge {                         /* Quantity and amount labels */
@@ -41,3 +41,42 @@
     transform: none;                        /* No lifting */
   }                                         /* End of hover override */
 }                                           /* End of reduced-motion rules */
+
+/* ---------- Colours: change the values in :root to re-theme ---------- */
+
+:root {                                     /* Colour variables */
+  --page-bg: #ecfdf5;                       /* Pale green page */
+  --brand: #065f46;                         /* Dark green */
+  --blue-tint: #eff6ff;                     /* Pale blue */
+  --amber-tint: #fffbeb;                    /* Pale amber */
+  --green-tint: #f0fdf4;                    /* Pale green */
+}                                           /* End of variables */
+
+body:has(.dashboard) {                      /* Only a page containing the dashboard */
+  background-color: var(--page-bg);         /* Colours the page background */
+}                                           /* End of page rule */
+
+.dashboard h1 {                             /* Main heading */
+  color: var(--brand);                      /* Dark green text */
+}                                           /* End of heading rule */
+
+.dashboard .kpi-card.border-primary {       /* Credit owed card */
+  background-color: var(--blue-tint);       /* Pale blue fill */
+}                                           /* End of blue card */
+
+.dashboard .kpi-card.border-warning {       /* Credit issued card */
+  background-color: var(--amber-tint);      /* Pale amber fill */
+}                                           /* End of amber card */
+
+.dashboard .kpi-card.border-success {       /* Payments card */
+  background-color: var(--green-tint);      /* Pale green fill */
+}                                           /* End of green card */
+
+.dashboard .card-header:not(.text-bg-danger) { /* Credit activity title bar */
+  background-color: var(--brand);           /* Dark green fill */
+  color: #fff;                              /* White text */
+}                                           /* End of header colour */
+
+.dashboard .card-footer {                   /* Bottom strip of list cards */
+  background-color: #f8fafc;                /* Very light grey */
+}                                           /* End of footer colour */
