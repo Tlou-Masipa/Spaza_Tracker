@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold mb-0">Customer Credit Book</h3>
+    {% if session.get('role') == 'owner' %}
+    <form method="POST" action="{{ url_for('add_customer') }}" class="d-flex gap-2">
+        <input type="text" name="alias_name" placeholder="New Customer Alias" class="form-control form-control-sm" required>
+        <input type="number" step="0.01" name="credit_limit" value="500" class="form-control form-control-sm" style="width: 110px;" required>
+        <button class="btn btn-sm btn-dark text-nowrap">+ Add Customer</button>
+    </form>
+    {% endif %}
+</div>
+
+<div class="row g-3 mb-4">
+    {% for c in customers %}
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="fw-bold">{{ c.alias_name }}</h5>
+                <p class="mb-1">Balance Owed: <strong class="text-danger fs-5">R{{ "%.2f"|format(c.current_balance) }}</strong></p>
+                <p class="text-muted small mb-3">Credit Limit: R{{ "%.2f"|format(c.credit_limit) }}</p>
+
+                <form method="POST" action="{{ url_for('add_transaction', customer_id=c.id) }}">
+                    <div class="input-group input-group-sm mb-2">
+                        <span class="input-group-text">R</span>
+                        <input type="number" step="0.01" name="amount" placeholder="Amount" class="form-control" required>
+                    </div>
+                    <input type="text" name="note" placeholder="Items / note (optional)" class="form-control form-control-sm mb-2">
+                    <div class="d-flex gap-2">
+                        <button type="submit" name="trans_type" value="credit" class="btn btn-warning btn-sm w-50 fw-bold">+ Add Credit</button>
+                        <button type="submit" name="trans_type" value="payment" class="btn btn-success btn-sm w-50 fw-bold">- Payment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<h5 class="fw-bold">Recent Transactions</h5>
+<table class="table table-sm table-bordered bg-white shadow-sm">
+    <thead class="table-light">
+        <tr>
+            <th>Customer</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Note</th>
+            <th>Logged By</th>
+            {% if session.get('role') == 'owner' %}<th>Owner Action</th>{% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for tx in transactions %}
+        <tr>
+            <td>{{ tx.customer.alias_name }}</td>
+            <td><span class="badge bg-{{ 'warning text-dark' if tx.trans_type == 'credit' else 'success' }}">{{ tx.trans_type|upper }}</span></td>
+            <td>R{{ "%.2f"|format(tx.amount) }}</td>
+            <td>{{ tx.note }}</td>
+            <td>{{ tx.logged_by }}</td>
+            {% if session.get('role') == 'owner' %}
+            <td>
+                <form method="POST" action="{{ url_for('delete_transaction', tx_id=tx.id) }}">
+                    <button class="btn btn-outline-danger btn-sm py-0">Reverse</button>
+                </form>
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

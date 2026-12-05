@@ -1,0 +1,43 @@
+/* Dashboard styles: Bootstrap handles layout and colours, this adds polish */
+
+.dashboard .card {                          /* Every card on the dashboard */
+  border-radius: 14px;                      /* Rounds the corners */
+  overflow: hidden;                         /* Keeps headers inside the rounded corners */
+}                                           /* End of card rule */
+
+.dashboard .kpi-card {                      /* The three summary cards */
+  border-width: 0 0 0 5px;                  /* Shows only a 5px border on the left */
+  transition: transform 0.2s, box-shadow 0.2s; /* Animates the hover effect smoothly */
+}                                           /* End of summary card rule */
+
+.dashboard .kpi-card:hover {                /* When the mouse is over a summary card */
+  transform: translateY(-3px);              /* Lifts it by 3px */
+  box-shadow: 0 10px 20px rgb(0 0 0 / 0.1) !important; /* Deeper shadow; overrides Bootstrap's shadow-sm */
+}                                           /* End of hover rule */
+
+.dashboard .card-header {                   /* Title bar of each list card */
+  padding: 0.85rem 1rem;                    /* Space above/below, then left/right */
+}                                           /* End of header rule */
+
+.dashboard .scroll-list {                   /* The restock and activity lists */
+  max-height: 360px;                        /* Stops long lists stretching the page */
+  overflow-y: auto;                         /* Adds a scrollbar when needed */
+}                                           /* End of list rule */
+
+.dashboard .list-group-item:hover {         /* Row under the mouse */
+  background-color: #2768a8;                /* Very light grey highlight */
+}                                           /* End of row hover */
+
+.dashboard .badge {                         /* Quantity and amount labels */
+  padding: 0.5em 0.75em;                    /* Gives the text more room */
+  white-space: nowrap;                      /* Keeps each label on one line */
+}                                           /* End of badge rule */
+
+@media (prefers-reduced-motion: reduce) {   /* For people who prefer less movement */
+  .dashboard .kpi-card {                    /* Summary cards */
+    transition: none;                       /* No animation */
+  }                                         /* End of card override */
+  .dashboard .kpi-card:hover {              /* Summary cards on hover */
+    transform: none;                        /* No lifting */
+  }                                         /* End of hover override */
+}                                           /* End of reduced-motion rules */

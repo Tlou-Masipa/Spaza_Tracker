@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% macro kpi_card(label, value, colour, text_class) %}
+<div class="col-md-4">
+  <div class="card kpi-card border-{{ colour }} shadow-sm h-100">
+    <div class="card-body">
+      <div class="text-muted small">{{ label }}</div>
+      <p class="h2 fw-bold {{ text_class }} mb-0">R{{ "{:,.2f}".format(value or 0) }}</p>
+    </div>
+  </div>
+</div>
+{% endmacro %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<div class="dashboard">
+  <h1 class="h3 fw-bold mb-3">Daily Shop Summary</h1>
+
+  <!-- KPI summary cards -->
+  <div class="row g-3 mb-4">
+    {{ kpi_card("Total Customer Credit Owed", total_credit_owed, "primary", "text-primary") }}
+    {{ kpi_card("New Credit Issued Today", todays_credit_given, "warning", "text-warning-emphasis") }}
+    {{ kpi_card("Cash Payments Collected Today", todays_payments, "success", "text-success") }}
+  </div>
+
+  <div class="row g-4">
+    <!-- Wholesaler restock list -->
+    <div class="col-md-6">
+      <section class="card shadow-sm h-100">
+        <h2 class="card-header h6 mb-0 text-bg-danger fw-bold">
+          Wholesaler Restock List ({{ low_stock_items|length }} {{ 'Item' if low_stock_items|length == 1 else 'Items' }} Low)
+        </h2>
+        <ul class="list-group list-group-flush scroll-list">
+          {% for item in low_stock_items %}
+          <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+            <span>{{ item.item_name }}</span>
+            <span class="badge text-bg-danger">{{ item.current_qty }} left (Min: {{ item.min_threshold }})</span>
+          </li>
+          {% else %}
+          <li class="list-group-item text-muted">All stock items are above minimum levels.</li>
+          {% endfor %}
+        </ul>
+        <div class="card-footer mt-auto">
+          <a href="{{ url_for('stock') }}" class="btn btn-sm btn-outline-danger">Update Closing Stock</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- Recent credit book activity -->
+    <div class="col-md-6">
+      <section class="card shadow-sm h-100">
+        <h2 class="card-header h6 mb-0 fw-bold">Recent Credit Book Activity</h2>
+        <ul class="list-group list-group-flush scroll-list">
+          {% for tx in recent_transactions %}
+          {% set is_credit = tx.trans_type == 'credit' %}
+          <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+            <div>
+              <strong>{{ tx.customer.alias_name }}</strong><br>
+              <small class="text-muted">{{ tx.note or 'No note' }} • by {{ tx.logged_by }}</small>
+            </div>
+            <span class="badge {{ 'text-bg-warning' if is_credit else 'text-bg-success' }}">
+              {{ '+' if is_credit else '-' }}R{{ "{:,.2f}".format(tx.amount) }}
+            </span>
+          </li>
+          {% else %}
+          <li class="list-group-item text-muted">No recent credit transactions logged.</li>
+          {% endfor %}
+        </ul>
+        <div class="card-footer mt-auto">
+          <a href="{{ url_for('credit') }}" class="btn btn-sm btn-outline-primary">Open Credit Book</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

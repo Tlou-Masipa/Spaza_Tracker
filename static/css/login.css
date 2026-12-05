@@ -1,0 +1,115 @@
+:root {
+  --green-500: #10b981;
+  --green-600: #059669;
+  --green-700: #047857;
+  --green-800: #065f46;
+  --green-950: #022c22;
+  --radius: 12px;
+}
+
+/* Page background */
+body.login-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: radial-gradient(circle at top right, var(--green-800), var(--green-950) 70%);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Login card */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 2.5rem 2rem;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 24px 48px rgb(0 0 0 / 0.35);
+  animation: slide-up 0.45s ease-out;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Brand badge */
+.brand-badge {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1rem;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--green-600), var(--green-500));
+  color: #fff;
+  border-radius: 16px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  box-shadow: 0 10px 20px rgb(16 185 129 / 0.3);
+}
+
+/* Inputs */
+.login-card .form-control {
+  padding: 0.75rem 1rem;
+  background-color: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: var(--radius);
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-card .form-control:focus {
+  background-color: #fff;
+  border-color: var(--green-600);
+  box-shadow: 0 0 0 4px rgb(5 150 105 / 0.15);
+}
+
+/* Sign-in button */
+.btn-spaza {
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-color: #fff;
+  padding: 0.8rem;
+  background: linear-gradient(135deg, var(--green-700), var(--green-800));
+  border: 0;
+  border-radius: var(--radius);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+.btn-spaza:hover {
+  filter: brightness(0.9);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgb(5 150 105 / 0.3);
+}
+
+.btn-spaza:active {
+  transform: translateY(0);
+}
+
+.btn-spaza:focus-visible 
+{
+  outline: 3px solid var(--green-500);
+  outline-offset: 2px;
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .login-card {
+    animation: none;
+  }
+
+  .login-card .form-control,
+  .btn-spaza {
+    transition: none;
+  }
+
+  .btn-spaza:hover {
+    transform: none;
+  }
+}
